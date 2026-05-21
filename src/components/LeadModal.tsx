@@ -49,7 +49,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
         {!sent ? (
           <>
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">Предварительный расчет и консультация</p>
-            <h2 className="text-2xl font-medium tracking-tight mb-2 text-[#00000000]">Рассчитать проект</h2>
+            <h2 className="text-2xl font-medium tracking-tight mb-2 text-foreground">Рассчитать проект</h2>
             <p className="text-muted-foreground text-sm leading-relaxed mb-8">
               Оставьте заявку — свяжемся в течение 30 минут, обсудим квартиру и назначим замер.
             </p>
@@ -63,7 +63,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   placeholder="Иван"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full border border-border bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-foreground transition-colors"
+                  className="w-full border border-border bg-transparent px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors"
                 />
               </div>
               <div>
@@ -74,7 +74,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   placeholder="+7 ___-___-__-__"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full border border-border bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-foreground transition-colors"
+                  className="w-full border border-border bg-transparent px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors"
                 />
               </div>
               <div>
