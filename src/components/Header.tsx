@@ -40,7 +40,7 @@ export function Header() {
           />
           <div className="flex flex-col leading-tight">
             <span className="text-white font-semibold text-xs sm:text-sm md:text-base uppercase tracking-wide">Мастерская<br/>Современной Мебели</span>
-            <span className="text-stone-300 text-[10px] sm:text-xs mt-0.5 tracking-wide">теперь в г.Новосибирск</span>
+            <span className="text-stone-300 text-[10px] sm:text-xs mt-0.5 tracking-wide">г.Кемерово</span>
           </div>
         </a>
 
