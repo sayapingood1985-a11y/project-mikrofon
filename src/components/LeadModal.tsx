@@ -9,6 +9,7 @@ interface LeadModalProps {
 
 export function LeadModal({ open, onClose }: LeadModalProps) {
   const [form, setForm] = useState({ name: "", phone: "", comment: "" })
+  const [agreed, setAgreed] = useState(false)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -96,16 +97,29 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   ))}
                 </div>
               </div>
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
+                />
+                <span className="text-xs text-muted-foreground leading-relaxed">
+                  Я согласен(а) на{" "}
+                  <a href="/privacy" target="_blank" className="underline hover:text-foreground transition-colors">
+                    обработку персональных данных
+                  </a>{" "}
+                  в соответствии с политикой конфиденциальности
+                </span>
+              </label>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || !agreed}
                 className="w-full bg-foreground text-primary-foreground py-4 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300 mt-2 disabled:opacity-60"
               >
                 {loading ? "Отправляем..." : "Отправить заявку"}
               </button>
-              <p className="text-muted-foreground text-xs text-center">
-                Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
-              </p>
             </form>
           </>
         ) : (
