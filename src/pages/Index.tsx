@@ -1,5 +1,6 @@
 import { Header } from "../components/Header"
 import { SideFixedLinks } from "../components/SideFixedLinks"
+import { ScrollToTop } from "../components/ScrollToTop"
 import { Hero } from "../components/Hero"
 import { Philosophy } from "../components/Philosophy"
 import { Projects } from "../components/Projects"
@@ -28,6 +29,7 @@ export default function Index() {
       <CallToAction />
       <Footer />
       <SideFixedLinks />
+      <ScrollToTop />
     </main>
   )
 }
