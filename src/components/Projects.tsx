@@ -55,14 +55,20 @@ const projects = [
   },
   {
     id: 4,
-    title: "ЖК Оазис",
-    category: "Гардеробная + спальня",
-    area: "55 м²",
-    style: "Теплый минимализм",
-    price: "от 890 000 ₽",
-    duration: "35 дней",
-    image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/files/7f5e34e0-5f57-4573-8603-4e5608f65a42.jpg",
-    gallery: [],
+    title: "Район Лесная Поляна",
+    category: "Кухня по дизайн-проекту",
+    area: "кухня",
+    style: "Премиальный белый",
+    price: "650 000 ₽",
+    duration: "30 дней",
+    image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/d43cee33-c424-4932-817d-f2829dfece27.png",
+    gallery: [
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/d43cee33-c424-4932-817d-f2829dfece27.png",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/077cd1ec-fd90-46e6-8f4f-8205c95085de.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/1a8bb73b-5de1-42ac-9ddb-a642b7927edb.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/502301bf-bf44-48dc-83f4-b9c61c6b575a.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/3f3a601e-0dc6-4d82-9b28-a89fb9397596.jpg",
+    ],
   },
 
 ]
