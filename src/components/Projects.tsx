@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react"
+import { LeadModal } from "./LeadModal"
 
 const projects = [
   {
@@ -95,6 +96,16 @@ export function Projects() {
   const [revealedImages, setRevealedImages] = useState<Set<number>>(new Set())
   const imageRefs = useRef<(HTMLDivElement | null)[]>([])
   const [lightbox, setLightbox] = useState<{ projectId: number; index: number } | null>(null)
+  const [modalOpen, setModalOpen] = useState(false)
+  const pressTime = useRef<number>(0)
+  const recordPress = () => { pressTime.current = Date.now() }
+  const handleMaxClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const elapsed = Date.now() - pressTime.current
+    if (pressTime.current === 0 || elapsed > 5000) return
+    pressTime.current = 0
+    window.open("https://max.ru/id421714233013_bot", "_blank", "noopener,noreferrer")
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -236,7 +247,27 @@ export function Projects() {
             )
           })}
         </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 mt-16">
+          <button
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-5 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300"
+          >
+            Рассчитать стоимость
+          </button>
+          <a
+            href="https://max.ru/id421714233013_bot"
+            onMouseDown={recordPress}
+            onTouchStart={recordPress}
+            onClick={handleMaxClick}
+            className="inline-flex items-center justify-center gap-2 border border-border text-foreground px-8 py-4 tracking-widest uppercase font-light hover:bg-secondary transition-colors duration-300 text-sm rounded-full"
+          >
+            Получить концепцию в MAX
+          </a>
+        </div>
       </div>
+
+      <LeadModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
       {lightbox && lightboxProject && lightboxProject.gallery.length > 0 && (
         <div
