@@ -56,7 +56,7 @@ export function CallToAction() {
             >Написать в MAX</a>
           </div>
 
-          <p className="text-primary-foreground/30 text-sm mt-8">
+          <p className="text-sm mt-8 text-[#faf9f7]">
             Бесплатная консультация · Выезд на замер · Без обязательств
           </p>
         </div>
