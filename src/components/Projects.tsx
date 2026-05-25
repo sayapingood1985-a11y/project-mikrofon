@@ -4,14 +4,20 @@ import { ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react"
 const projects = [
   {
     id: 1,
-    title: "ЖК Flora & Fauna",
-    category: "Меблировка 2-комнатной",
-    area: "68 м²",
-    style: "Современный минимализм",
-    price: "от 1 200 000 ₽",
-    duration: "45 дней",
-    image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/files/d69e0f91-34a7-406a-9237-6fcd5f4eff14.jpg",
-    gallery: [],
+    title: "Район Кедровый бульвар",
+    category: "Коттедж 120 м²",
+    area: "120 м²",
+    style: "Современный стиль",
+    price: "от 2 800 000 ₽",
+    duration: "60 дней",
+    image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/e2ae5c44-64a2-4bf8-996a-c8309352e257.png",
+    gallery: [
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/e2ae5c44-64a2-4bf8-996a-c8309352e257.png",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/1557b522-ddc7-4a1b-9ace-0c8af0e0cf01.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/c67e90f7-58f5-47d8-b12b-33e57c8cbf8c.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/77ee936f-ab60-4dcd-b27a-47d511d6eb92.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/5c52ac7d-039c-49b2-a903-24743c31c4df.jpg",
+    ],
   },
   {
     id: 2,
