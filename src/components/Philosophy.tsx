@@ -53,7 +53,7 @@ export function Philosophy() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6">Для кого мы работаем</p>
+            <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6 font-bold">Для кого мы работаем</p>
             <h2 className="text-6xl md:text-6xl font-medium leading-[1.15] tracking-tight mb-6 text-balance lg:text-8xl">
               Квартира
               <br />
