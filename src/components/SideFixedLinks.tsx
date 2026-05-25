@@ -34,7 +34,7 @@ export function SideFixedLinks() {
       </a>
 
       <a
-        href="https://max.ru/id421714233013_bot"
+        href="https://max.ru/u/f9LHodD0cOJcMATjpOoStylp0hHJ50c_vNIO9rmhHEzGDdGRBEvW9k43Ens"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-2 bg-[#8B5CF6] hover:bg-[#7c3aed] text-white pl-3 pr-4 py-3 mt-1 transition-all duration-300 shadow-lg"
