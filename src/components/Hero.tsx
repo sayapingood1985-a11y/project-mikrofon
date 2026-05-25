@@ -1,6 +1,16 @@
 import { useState, useRef, useEffect } from "react"
 import { LeadModal } from "./LeadModal"
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener("resize", handler)
+    return () => window.removeEventListener("resize", handler)
+  }, [])
+  return isMobile
+}
+
 const heroImages = [
   "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/70a4c79f-9237-42be-9333-a468009639d1.png",
   "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/9cc86063-ce52-4b62-be9c-0f5283362165.jpg",
@@ -8,6 +18,10 @@ const heroImages = [
 ]
 
 export function Hero() {
+  const isMobile = useIsMobile()
+  const scaleStart = isMobile ? 1.5 : 1.08
+  const scaleEnd = isMobile ? 1.0 : 1.0
+
   const [open, setOpen] = useState(false)
   const [currentImg, setCurrentImg] = useState(0)
   const [nextImg, setNextImg] = useState(1)
@@ -58,9 +72,9 @@ export function Hero() {
             style={{
               opacity: i === currentImg ? (transitioning ? 0 : 1) : i === nextImg && transitioning ? 1 : 0,
               transform: i === currentImg
-                ? `scale(${transitioning ? 1.08 : 1.0})`
-                : i === nextImg && transitioning ? "scale(1.0)" : "scale(1.08)",
-              transition: transitioning ? "opacity 1.5s ease-in-out, transform 1.5s ease-in-out" : "none",
+                ? `scale(${transitioning ? scaleStart : scaleEnd})`
+                : i === nextImg && transitioning ? `scale(${scaleEnd})` : `scale(${scaleStart})`,
+              transition: transitioning ? "opacity 1.5s ease-in-out, transform 5s ease-out" : "none",
               zIndex: i === nextImg && transitioning ? 1 : i === currentImg ? 2 : 0,
             }}
           />
