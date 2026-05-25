@@ -133,7 +133,7 @@ export function Expertise() {
             onMouseDown={recordPress}
             onTouchStart={recordPress}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm rounded-0 font-extrabold py-5 text-[#ffa800]"
+            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm rounded-0 font-extrabold py-5 text-[#000000]"
           >
             Получить концепцию в MAX
           </a>
