@@ -104,7 +104,7 @@ export function Hero() {
             onMouseDown={recordPress(pressTime)}
             onTouchStart={recordPress(pressTime)}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-white/40 px-8 tracking-widest uppercase hover:bg-white/10 transition-colors duration-300 text-sm py-3.5 rounded-0 font-extrabold text-[#ffa800]"
+            className="inline-flex items-center justify-center gap-2 border border-white/40 px-8 tracking-widest uppercase hover:bg-white/10 transition-colors duration-300 text-sm rounded-0 font-extrabold text-[#ffa800] py-5"
           >
             Получить концепцию в MAX
           </a>
