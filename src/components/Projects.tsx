@@ -9,7 +9,7 @@ const projects = [
     category: "Коттедж 120 м²",
     area: "120 м²",
     style: "Современный стиль",
-    price: "от 2 800 000 ₽",
+    price: "до 2 000 000 ₽",
     duration: "60 дней",
     image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/e2ae5c44-64a2-4bf8-996a-c8309352e257.png",
     gallery: [
