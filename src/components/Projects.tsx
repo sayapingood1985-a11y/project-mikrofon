@@ -249,7 +249,7 @@ export function Projects() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 mt-16">
-          <button className="inline-flex items-center justify-center gap-2 text-primary-foreground px-8 py-5 text-sm tracking-widest uppercase hover:bg-foreground/90 transition-colors duration-300 bg-[#ffa800] font-extrabold"
+          <button className="inline-flex items-center justify-center gap-2 px-8 py-5 text-sm tracking-widest uppercase hover:bg-foreground/90 transition-colors duration-300 bg-[#ffa800] text-[#000000] font-extrabold"
             onClick={() => setModalOpen(true)}
             className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-5 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300"
           >
@@ -260,7 +260,7 @@ export function Projects() {
             onMouseDown={recordPress}
             onTouchStart={recordPress}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold rounded-0 py-1 text-[#ffa800]"
+            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold rounded-0 text-[#ffa800] py-[19px]"
           >
             Получить концепцию в MAX
           </a>
