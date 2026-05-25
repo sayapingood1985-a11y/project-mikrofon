@@ -70,6 +70,23 @@ const projects = [
       "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/3f3a601e-0dc6-4d82-9b28-a89fb9397596.jpg",
     ],
   },
+  {
+    id: 5,
+    title: "ЖК Бульвар строителей",
+    category: "Квартира 55 м²",
+    area: "55 м²",
+    style: "Современный стиль",
+    price: "750 000 ₽",
+    duration: "35 дней",
+    image: "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/06057cfc-bd55-4854-99e8-5f6ede0ac743.png",
+    gallery: [
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/06057cfc-bd55-4854-99e8-5f6ede0ac743.png",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/c8f99672-9749-4221-9d39-8c9dffb6a983.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/bd97fdc4-91ea-4907-9113-8d13fe7fee0f.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/b71bec6f-72cb-4034-bcf1-dde4aedba0fd.jpg",
+      "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/0027c2c8-4efe-4445-b2a9-61fbfbb47470.jpg",
+    ],
+  },
 
 ]
 
