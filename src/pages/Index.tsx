@@ -1,4 +1,5 @@
 import { Header } from "../components/Header"
+import { SideFixedLinks } from "../components/SideFixedLinks"
 import { Hero } from "../components/Hero"
 import { Philosophy } from "../components/Philosophy"
 import { Projects } from "../components/Projects"
@@ -26,6 +27,7 @@ export default function Index() {
       <FAQ />
       <CallToAction />
       <Footer />
+      <SideFixedLinks />
     </main>
   )
 }

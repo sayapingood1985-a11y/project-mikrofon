@@ -1,0 +1,50 @@
+import { useState } from "react"
+import { X } from "lucide-react"
+
+export function SideFixedLinks() {
+  const [closed, setClosed] = useState(false)
+
+  if (closed) return null
+
+  return (
+    <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-0">
+      <button
+        onClick={() => setClosed(true)}
+        className="mb-1 mr-1 w-6 h-6 flex items-center justify-center bg-black/30 hover:bg-black/50 text-white rounded-full transition-colors"
+        aria-label="Закрыть"
+      >
+        <X size={12} />
+      </button>
+
+      <a
+        href="https://t.me/master_mebel_kuzbass142"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 bg-[#29A8E9] hover:bg-[#1d8fc7] text-white pl-3 pr-4 py-3 transition-all duration-300 group shadow-lg"
+        style={{ borderRadius: "8px 0 0 8px" }}
+      >
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"
+          alt="Telegram"
+          className="w-6 h-6 shrink-0"
+        />
+        <span className="text-xs font-medium leading-tight whitespace-nowrap hidden sm:block">
+          Написать<br />в Telegram
+        </span>
+      </a>
+
+      <a
+        href="https://max.ru/id421714233013_bot"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 bg-[#8B5CF6] hover:bg-[#7c3aed] text-white pl-3 pr-4 py-3 mt-1 transition-all duration-300 shadow-lg"
+        style={{ borderRadius: "8px 0 0 8px" }}
+      >
+        <span className="w-6 h-6 shrink-0 flex items-center justify-center font-bold text-base leading-none">М</span>
+        <span className="text-xs font-medium leading-tight whitespace-nowrap hidden sm:block">
+          Написать<br />в MAX
+        </span>
+      </a>
+    </div>
+  )
+}
