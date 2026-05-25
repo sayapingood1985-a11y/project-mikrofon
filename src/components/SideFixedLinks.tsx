@@ -40,7 +40,7 @@ export function SideFixedLinks() {
         className="flex items-center gap-2 bg-[#8B5CF6] hover:bg-[#7c3aed] text-white pl-3 pr-4 py-3 mt-1 transition-all duration-300 shadow-lg"
         style={{ borderRadius: "8px 0 0 8px" }}
       >
-        <span className="w-6 h-6 shrink-0 flex items-center justify-center font-bold text-base leading-none">max</span>
+        <img src="https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/0af12b48-02cd-406c-b072-b4454b0dfaba.png" alt="MAX" className="w-6 h-6 shrink-0 rounded" />
         <span className="text-xs font-medium leading-tight whitespace-nowrap hidden sm:block">
           Написать<br />в MAX
         </span>
