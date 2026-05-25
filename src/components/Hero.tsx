@@ -1,10 +1,31 @@
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { LeadModal } from "./LeadModal"
+
+const heroImages = [
+  "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/70a4c79f-9237-42be-9333-a468009639d1.png",
+  "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/9cc86063-ce52-4b62-be9c-0f5283362165.jpg",
+  "https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/540078a5-367c-434b-b181-19c151ddf978.jpg",
+]
 
 export function Hero() {
   const [open, setOpen] = useState(false)
+  const [currentImg, setCurrentImg] = useState(0)
+  const [nextImg, setNextImg] = useState(1)
+  const [transitioning, setTransitioning] = useState(false)
   const pressTime = useRef<number>(0)
   const calcPressTime = useRef<number>(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setNextImg((prev) => (currentImg + 1) % heroImages.length)
+      setTransitioning(true)
+      setTimeout(() => {
+        setCurrentImg((prev) => (prev + 1) % heroImages.length)
+        setTransitioning(false)
+      }, 1500)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [currentImg])
 
   const recordPress = (ref: React.MutableRefObject<number>) => () => {
     ref.current = Date.now()
@@ -27,13 +48,24 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/files/d69e0f91-34a7-406a-9237-6fcd5f4eff14.jpg"
-          alt="Премиальный интерьер квартиры в Новосибирске"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {heroImages.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            style={{
+              opacity: i === currentImg ? (transitioning ? 0 : 1) : i === nextImg && transitioning ? 1 : 0,
+              transform: i === currentImg
+                ? `scale(${transitioning ? 1.08 : 1.0})`
+                : i === nextImg && transitioning ? "scale(1.0)" : "scale(1.08)",
+              transition: transitioning ? "opacity 1.5s ease-in-out, transform 1.5s ease-in-out" : "none",
+              zIndex: i === nextImg && transitioning ? 1 : i === currentImg ? 2 : 0,
+            }}
+          />
+        ))}
+        <div className="absolute inset-0 bg-black/50 z-10" />
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 text-center max-w-5xl my-0 py-[66px]">
