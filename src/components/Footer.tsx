@@ -8,9 +8,7 @@ export function Footer() {
               <span className="text-foreground font-medium tracking-[0.2em] text-sm uppercase">Мастерская
 Современной Мебели</span>
             </a>
-            <p className="text-muted-foreground leading-relaxed max-w-sm mb-4">
-              Меблировка квартир под ключ в Новосибирске. Кухни, гардеробные, мебель для всей квартиры — производство, доставка, монтаж.
-            </p>
+            <p className="text-muted-foreground leading-relaxed max-w-sm mb-4">Меблировка квартир под ключ в Кемерово. Кухни, гардеробные, мебель для всей квартиры — производство, доставка, монтаж.</p>
             <p className="sr-only">
               меблировка квартир Новосибирск · кухни на заказ Новосибирск · мебель под ключ Новосибирск
             </p>
