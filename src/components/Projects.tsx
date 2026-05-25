@@ -260,7 +260,7 @@ export function Projects() {
             onMouseDown={recordPress}
             onTouchStart={recordPress}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold rounded-0 text-[#ffa800] py-[19px]"
+            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold rounded-0 text-[#000000] py-5"
           >
             Получить концепцию в MAX
           </a>
