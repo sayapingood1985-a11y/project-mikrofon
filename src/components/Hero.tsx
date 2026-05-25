@@ -83,9 +83,9 @@ export function Hero() {
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 text-center max-w-5xl my-0 py-[66px]">
-        <h1 className="sm:text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight text-balance px-0 mx-0 text-left font-light my-[15px] text-4xl">Меблировка квартир под ключ в Кемерово</h1>
+        <h1 className="sm:text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight text-balance px-0 mx-0 text-left font-light my-[15px] text-4xl py-[46px]">Меблировка квартир под ключ в Кемерово</h1>
 
-        <p className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light my-9 py-0 text-[#ffffff]">Делаем меблировки по готовым дизайн проектам. Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
+        <p className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light my-9 text-[#ffffff] py-0">Делаем меблировки по готовым дизайн проектам. Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
           <button

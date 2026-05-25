@@ -31,7 +31,7 @@ export function Header() {
           : "bg-transparent py-4 top-0 left-0 right-0",
       )}
     >
-      <nav className="container mx-auto px-6 flex items-center justify-between md:px-[24]">
+      <nav className="container mx-auto px-6 flex items-center justify-between md:px-[24] py-0">
         <a href="/" className="flex items-center gap-3 group" onClick={scrollToTop}>
           <img
             src="https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/61052267-e6c5-4719-949e-d25cac3ec242.png"
