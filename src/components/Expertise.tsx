@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { HighlightedText } from "./HighlightedText"
 import Icon from "@/components/ui/icon"
+import { LeadModal } from "./LeadModal"
 
 const expertiseAreas = [
   {
@@ -42,8 +43,19 @@ const expertiseAreas = [
 
 export function Expertise() {
   const [visibleItems, setVisibleItems] = useState<number[]>([])
+  const [modalOpen, setModalOpen] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
+  const pressTime = useRef<number>(0)
+
+  const recordPress = () => { pressTime.current = Date.now() }
+  const handleMaxClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const elapsed = Date.now() - pressTime.current
+    if (pressTime.current === 0 || elapsed > 5000) return
+    pressTime.current = 0
+    window.open("https://max.ru/id421714233013_bot", "_blank", "noopener,noreferrer")
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -108,7 +120,27 @@ export function Expertise() {
             </div>
           ))}
         </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 mt-16">
+          <button
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-5 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300"
+          >
+            Рассчитать стоимость
+          </button>
+          <a
+            href="https://max.ru/id421714233013_bot"
+            onMouseDown={recordPress}
+            onTouchStart={recordPress}
+            onClick={handleMaxClick}
+            className="inline-flex items-center justify-center gap-2 border border-border text-foreground px-8 py-4 tracking-widest uppercase font-light hover:bg-secondary transition-colors duration-300 text-sm rounded-full"
+          >
+            Получить концепцию в MAX
+          </a>
+        </div>
       </div>
+
+      <LeadModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </section>
   )
 }
