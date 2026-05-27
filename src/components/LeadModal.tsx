@@ -100,6 +100,13 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                         {furniture.includes(item) && <Check size={14} className="text-foreground shrink-0" />}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => setDropdownOpen(false)}
+                      className="w-full px-4 py-3 text-sm font-medium bg-foreground text-primary-foreground tracking-widest uppercase hover:bg-foreground/90 transition-colors"
+                    >
+                      Далее
+                    </button>
                   </div>
                 )}
               </div>
