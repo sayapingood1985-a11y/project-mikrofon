@@ -8,7 +8,7 @@ interface LeadModalProps {
 }
 
 export function LeadModal({ open, onClose }: LeadModalProps) {
-  const [form, setForm] = useState({ name: "", phone: "", comment: "" })
+  const [form, setForm] = useState({ name: "", phone: "", comment: "", furniture: "" })
   const [agreed, setAgreed] = useState(false)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -17,7 +17,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
     e.preventDefault()
     setLoading(true)
     try {
-      await apiSubmitLead(form.name, form.phone, form.comment)
+      await apiSubmitLead(form.name, form.phone, form.comment, form.furniture)
     } catch (err) {
       console.error("Lead submit error:", err)
     }
@@ -54,6 +54,25 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
             <p className="text-muted-foreground text-sm leading-relaxed mb-8">Оставьте заявку — свяжемся в течение 30 минут, обсудим ваш проект.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Какая мебель вас интересует?</label>
+                <div className="flex flex-wrap gap-2">
+                  {["ВСЯ МЕБЕЛЬ", "ДИЗАЙН ПРОЕКТ", "КУХНЯ", "САНУЗЕЛ", "ШКАФ-ГАРДЕРОБ", "ДЕТСКАЯ", "ДЛЯ БИЗНЕСА"].map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setForm({ ...form, furniture: item })}
+                      className={`px-3 py-2 text-xs border transition-colors duration-200 ${
+                        form.furniture === item
+                          ? "bg-foreground text-primary-foreground border-foreground"
+                          : "border-border text-foreground hover:border-foreground"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div>
                 <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Ваше имя</label>
                 <input
