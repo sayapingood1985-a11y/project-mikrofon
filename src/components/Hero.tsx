@@ -83,10 +83,12 @@ export function Hero() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 text-left sm:text-center max-w-5xl my-0 py-20 sm:py-16 md:py-[66px]">
-        <h1 className="text-white leading-[1.1] tracking-tight text-balance font-light my-4 pt-10 pb-6 px-0 text-left sm:text-center text-5xl">Меблировка квартир под ключ в Кемерово</h1>
+        <h1 className="text-white leading-[1.1] tracking-tight text-balance my-4 pt-10 pb-6 px-0 font-thin text-left text-4xl">Меблировка квартир под ключ 
+в Кемерово🔥
+</h1>
 
-        <p className="text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light mb-8 text-[#ffffff] text-left">Делаем меблировки по готовым дизайн проектам. 
-Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
+        <p className="text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8 text-[#ffffff] text-left font-normal">Делаем меблировки по готовым дизайн проектам. 
+Проектируем, изготавливаем и монтируем — от эконома до премиум.</p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
           <button
@@ -116,8 +118,8 @@ export function Hero() {
             "Полная комплектация",
             "Эконом — Premium",
           ].map((item) => (
-            <div key={item} className="flex items-center gap-2 text-white/70 text-xs sm:text-sm lg:text-base">
-              <span className="text-stone-300">✓</span>
+            <div key={item} className="flex items-center gap-2 text-white/70 text-xs sm:text-sm lg:text-base py-0">
+              <span className="text-[#ffa800]">✓</span>
               <span>{item}</span>
             </div>
           ))}
