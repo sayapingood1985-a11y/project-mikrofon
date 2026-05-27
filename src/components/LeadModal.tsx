@@ -1,6 +1,8 @@
-import { useState } from "react"
-import { X } from "lucide-react"
+import { useState, useRef, useEffect } from "react"
+import { X, ChevronDown, Check } from "lucide-react"
 import { apiSubmitLead } from "@/lib/api"
+
+const FURNITURE_OPTIONS = ["ВСЯ МЕБЕЛЬ", "ДИЗАЙН ПРОЕКТ", "КУХНЯ", "САНУЗЕЛ", "ШКАФ-ГАРДЕРОБ", "ДЕТСКАЯ", "ДЛЯ БИЗНЕСА"]
 
 interface LeadModalProps {
   open: boolean
@@ -8,16 +10,35 @@ interface LeadModalProps {
 }
 
 export function LeadModal({ open, onClose }: LeadModalProps) {
-  const [form, setForm] = useState({ name: "", phone: "", comment: "", furniture: "" })
+  const [form, setForm] = useState({ name: "", phone: "", comment: "" })
+  const [furniture, setFurniture] = useState<string[]>([])
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
   const [agreed, setAgreed] = useState(false)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handler)
+    return () => document.removeEventListener("mousedown", handler)
+  }, [])
+
+  const toggleFurniture = (item: string) => {
+    setFurniture((prev) =>
+      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+    )
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     try {
-      await apiSubmitLead(form.name, form.phone, form.comment, form.furniture)
+      await apiSubmitLead(form.name, form.phone, form.comment, furniture.join(", "))
     } catch (err) {
       console.error("Lead submit error:", err)
     }
@@ -54,24 +75,33 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
             <p className="text-muted-foreground text-sm leading-relaxed mb-8">Оставьте заявку — свяжемся в течение 30 минут, обсудим ваш проект.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
+              <div ref={dropdownRef} className="relative">
                 <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Какая мебель вас интересует?</label>
-                <div className="flex flex-wrap gap-2">
-                  {["ВСЯ МЕБЕЛЬ", "ДИЗАЙН ПРОЕКТ", "КУХНЯ", "САНУЗЕЛ", "ШКАФ-ГАРДЕРОБ", "ДЕТСКАЯ", "ДЛЯ БИЗНЕСА"].map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setForm({ ...form, furniture: item })}
-                      className={`px-3 py-2 text-xs border transition-colors duration-200 ${
-                        form.furniture === item
-                          ? "bg-foreground text-primary-foreground border-foreground"
-                          : "border-border text-foreground hover:border-foreground"
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setDropdownOpen((v) => !v)}
+                  className="w-full border border-border bg-transparent px-4 py-3 text-sm text-left flex items-center justify-between hover:border-foreground transition-colors"
+                >
+                  <span className={furniture.length ? "text-foreground" : "text-muted-foreground"}>
+                    {furniture.length ? furniture.join(", ") : "Выберите один или несколько вариантов"}
+                  </span>
+                  <ChevronDown size={16} className={`shrink-0 ml-2 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+                </button>
+                {dropdownOpen && (
+                  <div className="absolute z-10 top-full left-0 right-0 border border-border bg-background shadow-lg">
+                    {FURNITURE_OPTIONS.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => toggleFurniture(item)}
+                        className="w-full flex items-center justify-between px-4 py-3 text-sm hover:bg-muted transition-colors"
+                      >
+                        <span>{item}</span>
+                        {furniture.includes(item) && <Check size={14} className="text-foreground shrink-0" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div>
                 <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Ваше имя</label>
