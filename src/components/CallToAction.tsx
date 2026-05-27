@@ -34,9 +34,7 @@ export function CallToAction() {
             <span className="text-stone-400">без стресса и поисков мебели</span>
           </h2>
 
-          <p className="text-primary-foreground/60 text-lg md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto">
-            Оставьте заявку — мы свяжемся в течение 30 минут, ответим на вопросы и назначим бесплатный замер.
-          </p>
+          <p className="text-primary-foreground/60 text-lg md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto">Оставьте заявку — мы свяжемся в течение 15 минут, ответим на вопросы и назначим бесплатный замер.</p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
