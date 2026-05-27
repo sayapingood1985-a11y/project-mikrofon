@@ -111,7 +111,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:gap-x-8 sm:gap-y-3">
+        <div className="grid grid-cols-2 justify-items-start sm:flex sm:flex-wrap sm:justify-center gap-x-6 gap-y-2 sm:gap-x-8 sm:gap-y-3 mx-auto">
           {[
             "Собственное производство",
             "Фиксированная стоимость",
