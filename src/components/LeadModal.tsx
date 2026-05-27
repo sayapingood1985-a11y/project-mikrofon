@@ -181,10 +181,8 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
             <div className="w-12 h-12 bg-foreground flex items-center justify-center mx-auto mb-6">
               <span className="text-primary-foreground text-xl">✓</span>
             </div>
-            <h2 className="text-2xl font-medium tracking-tight mb-3">Заявка отправлена</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Свяжемся с вами в течение 30 минут. Спасибо!
-            </p>
+            <h2 className="text-2xl font-medium tracking-tight mb-3">Спасибо за заявку!</h2>
+            <p className="text-muted-foreground leading-relaxed">Свяжемся с вами в течение 15 минут. </p>
           </div>
         )}
       </div>
