@@ -7,7 +7,7 @@ from email.mime.multipart import MIMEMultipart
 import psycopg2
 
 
-def send_email(name: str, phone: str, contact_method: str):
+def send_email(name: str, phone: str, contact_method: str, furniture: str):
     password = os.environ.get('GMAIL_APP_PASSWORD', '')
     if not password:
         return
@@ -21,6 +21,7 @@ def send_email(name: str, phone: str, contact_method: str):
       <h2 style="margin:0 0 16px;font-size:20px">Новая заявка с сайта</h2>
       <p style="margin:8px 0"><b>Имя:</b> {name}</p>
       <p style="margin:8px 0"><b>Телефон:</b> {phone}</p>
+      <p style="margin:8px 0"><b>Мебель:</b> {furniture or 'не указано'}</p>
       <p style="margin:8px 0"><b>Способ связи:</b> {contact_method or 'не указано'}</p>
     </div>
     """
@@ -60,10 +61,10 @@ def handler(event: dict, context) -> dict:
     cur = conn.cursor()
 
     if method == 'GET':
-        cur.execute("SELECT id, name, phone, contact_method, created_at FROM leads ORDER BY created_at DESC")
+        cur.execute("SELECT id, name, phone, contact_method, furniture, created_at FROM leads ORDER BY created_at DESC")
         rows = cur.fetchall()
         leads = [
-            {'id': r[0], 'name': r[1], 'phone': r[2], 'contact_method': r[3], 'created_at': r[4].isoformat()}
+            {'id': r[0], 'name': r[1], 'phone': r[2], 'contact_method': r[3], 'furniture': r[4], 'created_at': r[5].isoformat()}
             for r in rows
         ]
         cur.close()
@@ -74,6 +75,7 @@ def handler(event: dict, context) -> dict:
     name = body.get('name', '').strip()
     phone = body.get('phone', '').strip()
     contact_method = body.get('contact_method', '').strip()
+    furniture = body.get('furniture', '').strip()
 
     if not name or not phone:
         cur.close()
@@ -81,8 +83,8 @@ def handler(event: dict, context) -> dict:
         return {'statusCode': 400, 'headers': cors, 'body': json.dumps({'error': 'Имя и телефон обязательны'})}
 
     cur.execute(
-        "INSERT INTO leads (name, phone, contact_method) VALUES (%s, %s, %s) RETURNING id",
-        (name, phone, contact_method)
+        "INSERT INTO leads (name, phone, contact_method, furniture) VALUES (%s, %s, %s, %s) RETURNING id",
+        (name, phone, contact_method, furniture)
     )
     lead_id = cur.fetchone()[0]
     conn.commit()
@@ -90,7 +92,7 @@ def handler(event: dict, context) -> dict:
     conn.close()
 
     try:
-        send_email(name, phone, contact_method)
+        send_email(name, phone, contact_method, furniture)
         print("EMAIL OK")
     except Exception as e:
         print(f"EMAIL ERROR: {e}")
@@ -99,6 +101,7 @@ def handler(event: dict, context) -> dict:
         f"🔔 <b>Новая заявка с сайта!</b>\n\n"
         f"👤 Имя: {name}\n"
         f"📞 Телефон: {phone}\n"
+        f"🛋 Мебель: {furniture or 'не указано'}\n"
         f"💬 Связь: {contact_method or 'не указано'}"
     )
 
