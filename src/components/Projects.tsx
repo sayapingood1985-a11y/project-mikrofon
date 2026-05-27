@@ -200,7 +200,7 @@ export function Projects() {
                         </div>
                       </div>
                     </div>
-                    <div className="grid grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {project.gallery.slice(1).map((img, i) => (
                         <div
                           key={i}
@@ -249,9 +249,9 @@ export function Projects() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 mt-16">
-          <button className="inline-flex items-center justify-center gap-2 px-8 py-5 text-sm tracking-widest uppercase hover:bg-foreground/90 transition-colors duration-300 bg-[#ffa800] text-[#000000] font-extrabold"
+          <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-5 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300"
+            className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-4 sm:py-5 text-sm tracking-widest uppercase font-extrabold hover:opacity-90 transition-colors duration-300 bg-[#ffa800] text-[#000000]"
           >
             Рассчитать стоимость
           </button>
@@ -260,7 +260,7 @@ export function Projects() {
             onMouseDown={recordPress}
             onTouchStart={recordPress}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-border px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold rounded-0 text-[#000000] py-5"
+            className="inline-flex items-center justify-center gap-2 border border-border px-6 sm:px-8 tracking-widest uppercase hover:bg-secondary transition-colors duration-300 text-sm font-extrabold text-foreground py-4 sm:py-5"
           >
             Получить концепцию в MAX
           </a>

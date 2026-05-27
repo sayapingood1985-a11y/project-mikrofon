@@ -82,17 +82,17 @@ export function Hero() {
         <div className="absolute inset-0 bg-black/50 z-10" />
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10 text-center max-w-5xl my-0 py-[66px]">
-        <h1 className="sm:text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight text-balance px-0 mx-0 text-left font-light my-[15px] text-4xl py-[46px]">Меблировка квартир под ключ в Кемерово</h1>
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 text-center max-w-5xl my-0 py-20 sm:py-16 md:py-[66px]">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.1] tracking-tight text-balance px-0 mx-0 text-left font-light my-4 pt-10 pb-6">Меблировка квартир под ключ в Кемерово</h1>
 
-        <p className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light my-9 text-[#ffffff] py-0">Делаем меблировки по готовым дизайн проектам. Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
+        <p className="text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light mb-8 text-[#ffffff]">Делаем меблировки по готовым дизайн проектам. Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
           <button
             onMouseDown={recordPress(calcPressTime)}
             onTouchStart={recordPress(calcPressTime)}
             onClick={handleCalcClick}
-            className="inline-flex items-center justify-center gap-2 text-foreground px-8 text-sm tracking-widest uppercase font-medium hover:bg-stone-100 transition-colors duration-300 my-0 py-5 bg-[#ffa800]"
+            className="inline-flex items-center justify-center gap-2 text-foreground px-6 sm:px-8 text-sm tracking-widest uppercase font-medium hover:bg-stone-100 transition-colors duration-300 py-4 sm:py-5 bg-[#ffa800]"
           >
             Рассчитать стоимость
           </button>
@@ -102,20 +102,20 @@ export function Hero() {
             onMouseDown={recordPress(pressTime)}
             onTouchStart={recordPress(pressTime)}
             onClick={handleMaxClick}
-            className="inline-flex items-center justify-center gap-2 border border-white/40 px-8 tracking-widest uppercase hover:bg-white/10 transition-colors duration-300 text-sm rounded-0 font-extrabold text-[#ffa800] py-5"
+            className="inline-flex items-center justify-center gap-2 border border-white/40 px-6 sm:px-8 tracking-widest uppercase hover:bg-white/10 transition-colors duration-300 text-sm font-extrabold text-[#ffa800] py-4 sm:py-5"
           >
             Получить концепцию в MAX
           </a>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 my-0 py-0">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:gap-x-8 sm:gap-y-3">
           {[
             "Собственное производство",
             "Фиксированная стоимость",
             "Полная комплектация",
             "Эконом — Premium",
           ].map((item) => (
-            <div key={item} className="flex items-center gap-2 text-white/70 text-sm lg:text-lg">
+            <div key={item} className="flex items-center gap-2 text-white/70 text-xs sm:text-sm lg:text-base">
               <span className="text-stone-300">✓</span>
               <span>{item}</span>
             </div>

@@ -31,20 +31,20 @@ export function Header() {
           : "bg-transparent py-4 top-0 left-0 right-0",
       )}
     >
-      <nav className="container mx-auto px-6 flex items-center justify-between md:px-[24] py-0">
-        <a href="/" className="flex items-center gap-3 group" onClick={scrollToTop}>
+      <nav className="container mx-auto px-4 sm:px-6 flex items-center justify-between py-0">
+        <a href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0" onClick={scrollToTop}>
           <img
             src="https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/61052267-e6c5-4719-949e-d25cac3ec242.png"
             alt="Мастерская современной мебели"
-            className="h-[70px] sm:h-[82px] md:h-[90px] w-auto my-0 py-0 px-0 object-contain mx-0"
+            className="h-[56px] sm:h-[70px] lg:h-[90px] w-auto my-0 py-0 px-0 object-contain mx-0"
           />
           <div className="flex flex-col leading-tight">
-            <span className="text-white font-semibold text-xs sm:text-sm md:text-base uppercase tracking-wide">Мастерская<br/>Современной Мебели</span>
-            <span className="text-stone-300 text-[10px] sm:text-xs mt-0.5 tracking-wide">г.Кемерово</span>
+            <span className="text-white font-semibold text-[10px] sm:text-xs lg:text-base uppercase tracking-wide">Мастерская<br/>Современной Мебели</span>
+            <span className="text-stone-300 text-[9px] sm:text-[10px] lg:text-xs mt-0.5 tracking-wide">г.Кемерово</span>
           </div>
         </a>
 
-        <ul className="hidden md:flex items-center gap-10 text-sm tracking-wide">
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-10 text-sm tracking-wide">
           {[
             { label: "Проекты", href: "#projects" },
             { label: "Услуги", href: "#services" },
@@ -55,7 +55,7 @@ export function Header() {
             <li key={item.label}>
               <a
                 href={item.href}
-                className="hover:text-stone-300 transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-stone-300 after:transition-all after:duration-300 text-white text-lg"
+                className="hover:text-stone-300 transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-stone-300 after:transition-all after:duration-300 text-white text-base xl:text-lg"
               >
                 {item.label}
               </a>
@@ -65,11 +65,16 @@ export function Header() {
 
         <a
           href="tel:+79132968333"
-          className="hidden md:inline-flex items-center gap-2 text-sm px-5 py-2.5 transition-all duration-300 bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white"
+          className="hidden lg:inline-flex items-center gap-2 text-sm px-4 xl:px-5 py-2.5 transition-all duration-300 bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white shrink-0"
+        >+7 913 296-83-33</a>
+
+        <a
+          href="tel:+79132968333"
+          className="hidden sm:flex lg:hidden items-center gap-2 text-white text-sm font-medium shrink-0"
         >+7 913 296-83-33</a>
 
         <button
-          className="md:hidden z-50 transition-colors duration-300 text-white"
+          className="lg:hidden z-50 transition-colors duration-300 text-white"
           aria-label={mobileMenuOpen ? "Закрыть меню" : "Открыть меню"}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
@@ -89,7 +94,7 @@ export function Header() {
 
       <div
         className={cn(
-          "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
+          "lg:hidden overflow-hidden transition-all duration-300 ease-in-out",
           mobileMenuOpen ? "max-h-[600px] opacity-100 mt-8" : "max-h-0 opacity-0",
         )}
       >
@@ -115,10 +120,10 @@ export function Header() {
           </ul>
 
           <a
-            href="tel:+79134310555"
+            href="tel:+79132968333"
             className="inline-flex items-center justify-center gap-2 text-sm px-5 py-2.5 bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white transition-all duration-300 mb-4"
             onClick={closeMobileMenu}
-          >Позвонить</a>
+          >+7 913 296-83-33</a>
         </div>
       </div>
     </header>
