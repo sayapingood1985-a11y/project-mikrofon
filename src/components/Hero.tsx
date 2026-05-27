@@ -82,8 +82,8 @@ export function Hero() {
         <div className="absolute inset-0 bg-black/50 z-10" />
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 text-center max-w-5xl my-0 py-20 sm:py-16 md:py-[66px]">
-        <h1 className="text-white leading-[1.1] tracking-tight text-balance font-light my-4 pt-10 pb-6 px-0 text-center text-5xl">Меблировка квартир под ключ в Кемерово</h1>
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 text-left sm:text-center max-w-5xl my-0 py-20 sm:py-16 md:py-[66px]">
+        <h1 className="text-white leading-[1.1] tracking-tight text-balance font-light my-4 pt-10 pb-6 px-0 text-left sm:text-center text-5xl">Меблировка квартир под ключ в Кемерово</h1>
 
         <p className="text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light mb-8 text-[#ffffff] text-left">Делаем меблировки по готовым дизайн проектам. 
 Проектируем, изготавливаем и монтируем — от эконома до премиума.</p>
