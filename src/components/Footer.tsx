@@ -49,7 +49,7 @@ export function Footer() {
             <h4 className="text-sm font-medium mb-4">Контакты</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <a href="tel:+73831234567" className="hover:text-foreground transition-colors">+7 (913) 431-05-55</a>
+                <a href="tel:+73831234567" className="hover:text-foreground transition-colors">+79132968333</a>
               </li>
               <li>
                 <a href="https://max.ru/u/f9LHodD0cOL1PbwV-gcwhH0uDPPh7fYs6mEO6mT9skVfTgi3h9x92puP1aU" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">MAX</a>
