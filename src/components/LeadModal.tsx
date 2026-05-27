@@ -70,14 +70,14 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
 
         {!sent ? (
           <>
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">Предварительный расчет и консультация</p>
-            <h2 className="text-2xl font-medium tracking-tight mb-2 text-foreground">Рассчитать проект</h2>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8">Оставьте заявку — свяжемся в течение 15 минут, обсудим ваш проект.</p>
+            <p className="text-xs tracking-[0.3em] uppercase mb-2 text-[#000000]">Предварительный расчет и консультация</p>
+            <h2 className="text-2xl font-medium tracking-tight mb-2 text-[#000000]">Рассчитать проект</h2>
+            <p className="text-sm leading-relaxed mb-8 text-[#000000]">Оставьте заявку — свяжемся в течение 15 минут, обсудим ваш проект.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div ref={dropdownRef} className="relative">
-                <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Какая мебель вас интересует?</label>
-                <button
+                <label className="text-xs tracking-widest uppercase block mb-2 text-[#000000]">Какая мебель вас интересует?</label>
+                <button className="w-full border border-border bg-transparent px-4 py-3 text-sm text-left flex items-center justify-between hover:border-foreground transition-colors text-[#000000]"
                   type="button"
                   onClick={() => setDropdownOpen((v) => !v)}
                   className="w-full border border-border bg-transparent px-4 py-3 text-sm text-left flex items-center justify-between hover:border-foreground transition-colors"
@@ -111,8 +111,8 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                 )}
               </div>
               <div>
-                <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Ваше имя</label>
-                <input
+                <label className="text-xs tracking-widest uppercase block mb-2 text-[#000000]">Ваше имя</label>
+                <input className="w-full border border-border bg-transparent px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors text-[#000000]"
                   type="text"
                   required
                   placeholder="Иван"
@@ -122,8 +122,8 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                 />
               </div>
               <div>
-                <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Телефон</label>
-                <input
+                <label className="text-xs tracking-widest uppercase block mb-2 text-[#000000]">Телефон</label>
+                <input className="w-full border border-border bg-transparent px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-foreground transition-colors text-[#000000]"
                   type="tel"
                   required
                   placeholder="+7 ___-___-__-__"
@@ -133,7 +133,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                 />
               </div>
               <div>
-                <label className="text-xs tracking-widest uppercase text-muted-foreground block mb-2">Способ связи</label>
+                <label className="text-xs tracking-widest uppercase block mb-2 text-[#000000]">Способ связи</label>
                 <div className="flex gap-2">
                   {["MAX", "Telegram"].map((channel) => (
                     <button
@@ -159,7 +159,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   onChange={(e) => setAgreed(e.target.checked)}
                   className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
                 />
-                <span className="text-xs text-muted-foreground leading-relaxed">
+                <span className="text-xs leading-relaxed text-[#000000]">
                   Я согласен(а) на{" "}
                   <a href="/privacy" target="_blank" className="underline hover:text-foreground transition-colors">
                     обработку персональных данных
