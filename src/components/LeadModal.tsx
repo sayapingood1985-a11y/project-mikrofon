@@ -72,7 +72,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
           <>
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">Предварительный расчет и консультация</p>
             <h2 className="text-2xl font-medium tracking-tight mb-2 text-foreground">Рассчитать проект</h2>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8">Оставьте заявку — свяжемся в течение 30 минут, обсудим ваш проект.</p>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-8">Оставьте заявку — свяжемся в течение 15 минут, обсудим ваш проект.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div ref={dropdownRef} className="relative">
