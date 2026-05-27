@@ -64,7 +64,7 @@ export function Philosophy() {
               <img
                 src="https://cdn.poehali.dev/projects/4b174f8a-7b40-422d-92f3-3d0d5ddcf97f/bucket/e7bf0130-f000-4daa-ae72-3b59e91493b4.jpg"
                 alt="Планировка до и после"
-                className="opacity-90 relative z-10 w-full h-64 object-cover"
+                className="opacity-90 relative z-10 w-full h-auto object-contain"
               />
             </div>
           </div>
