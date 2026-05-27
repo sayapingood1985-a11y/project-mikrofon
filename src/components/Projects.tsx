@@ -194,7 +194,7 @@ export function Projects() {
                       />
                       <div className={`absolute inset-0 bg-black/40 flex items-end p-6 transition-opacity duration-300 ${hoveredId === project.id ? "opacity-100" : "opacity-0"}`}>
                         <div className="text-white">
-                          <p className="text-sm text-white/70 mb-1">{project.area} · {project.style}</p>
+                          <p className="text-sm text-white/70 mb-1">Квартира 55 м² · Современный стиль</p>
                           <p className="text-lg font-medium">{project.price}</p>
                           <p className="text-sm text-white/70">Срок: {project.duration}</p>
                         </div>
