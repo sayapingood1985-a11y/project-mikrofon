@@ -178,7 +178,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
               </label>
               <button
                 type="submit"
-                disabled={loading || !agreed}
+                disabled={loading || !agreed || !agreedData}
                 className="w-full bg-foreground text-primary-foreground py-4 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300 mt-2 disabled:opacity-60"
               >
                 {loading ? "Отправляем..." : "Отправить заявку"}
