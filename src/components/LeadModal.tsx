@@ -161,10 +161,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
                 />
                 <span className="text-xs leading-relaxed text-[#000000]">
-                  Я согласен(а) с{" "}
-                  <a href="/privacy" target="_blank" className="underline hover:text-foreground transition-colors">
-                    политикой конфиденциальности
-                  </a>
+                  Я согласен(а) с политикой конфиденциальности
                 </span>
               </label>
               <label className="flex items-start gap-3 cursor-pointer">
