@@ -15,6 +15,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const [agreed, setAgreed] = useState(false)
+  const [agreedData, setAgreedData] = useState(false)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -160,11 +161,22 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
                 />
                 <span className="text-xs leading-relaxed text-[#000000]">
-                  Я согласен(а) на{" "}
+                  Я согласен(а) с{" "}
                   <a href="/privacy" target="_blank" className="underline hover:text-foreground transition-colors">
-                    обработку персональных данных
-                  </a>{" "}
-                  в соответствии с политикой конфиденциальности
+                    политикой конфиденциальности
+                  </a>
+                </span>
+              </label>
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreedData}
+                  onChange={(e) => setAgreedData(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
+                />
+                <span className="text-xs leading-relaxed text-[#000000]">
+                  Я согласен(а) на обработку персональных данных
                 </span>
               </label>
               <button
