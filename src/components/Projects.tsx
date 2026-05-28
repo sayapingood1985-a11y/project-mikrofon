@@ -192,7 +192,13 @@ export function Projects() {
                           transition: "transform 1.5s cubic-bezier(0.76, 0, 0.24, 1)",
                         }}
                       />
-
+                      <div className={`absolute inset-0 bg-black/40 flex items-end p-6 transition-opacity duration-300 ${hoveredId === project.id ? "opacity-100" : "opacity-0"}`}>
+                        <div className="text-white">
+                          <p className="text-sm text-white/70 mb-1">Квартира 55 м² · Современный стиль</p>
+                          <p className="text-lg font-medium">{project.price}</p>
+                          <p className="text-sm text-white/70">Срок: {project.duration}</p>
+                        </div>
+                      </div>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {project.gallery.slice(1).map((img, i) => (
