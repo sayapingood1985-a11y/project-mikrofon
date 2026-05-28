@@ -74,6 +74,9 @@ export function Footer() {
             <a href="/privacy" className="hover:text-foreground transition-colors">
               Политика конфиденциальности
             </a>
+            <a href="/consent" className="hover:text-foreground transition-colors">
+              Согласие на обработку персональных данных
+            </a>
           </div>
         </div>
       </div>
