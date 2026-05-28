@@ -16,6 +16,7 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
   const dropdownRef = useRef<HTMLDivElement>(null)
   const [agreed, setAgreed] = useState(false)
   const [agreedData, setAgreedData] = useState(false)
+  const [showConsentError, setShowConsentError] = useState(false)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -152,33 +153,42 @@ export function LeadModal({ open, onClose }: LeadModalProps) {
                   ))}
                 </div>
               </div>
-              <label className="flex items-start gap-3 cursor-pointer">
+              <label className={`flex items-start gap-3 cursor-pointer rounded px-1 py-0.5 transition-colors ${showConsentError && !agreed ? "bg-red-50 outline outline-1 outline-red-400" : ""}`}>
                 <input
                   type="checkbox"
-                  required
                   checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
+                  onChange={(e) => { setAgreed(e.target.checked); if (e.target.checked) setShowConsentError(false) }}
                   className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
                 />
-                <span className="text-xs leading-relaxed text-[#000000]">
+                <span className={`text-xs leading-relaxed ${showConsentError && !agreed ? "text-red-600" : "text-[#000000]"}`}>
                   Я согласен(а) с политикой конфиденциальности
                 </span>
               </label>
-              <label className="flex items-start gap-3 cursor-pointer">
+              <label className={`flex items-start gap-3 cursor-pointer rounded px-1 py-0.5 transition-colors ${showConsentError && !agreedData ? "bg-red-50 outline outline-1 outline-red-400" : ""}`}>
                 <input
                   type="checkbox"
-                  required
                   checked={agreedData}
-                  onChange={(e) => setAgreedData(e.target.checked)}
+                  onChange={(e) => { setAgreedData(e.target.checked); if (e.target.checked) setShowConsentError(false) }}
                   className="mt-0.5 w-4 h-4 shrink-0 accent-foreground cursor-pointer"
                 />
-                <span className="text-xs leading-relaxed text-[#000000]">
+                <span className={`text-xs leading-relaxed ${showConsentError && !agreedData ? "text-red-600" : "text-[#000000]"}`}>
                   Я согласен(а) на обработку персональных данных
                 </span>
               </label>
+              {showConsentError && (!agreed || !agreedData) && (
+                <p className="text-xs text-red-600 -mt-1">Пожалуйста, заполните все обязательные поля</p>
+              )}
               <button
-                type="submit"
-                disabled={loading || !agreed || !agreedData}
+                type="button"
+                disabled={loading}
+                onClick={(e) => {
+                  if (!agreed || !agreedData) {
+                    setShowConsentError(true)
+                    return
+                  }
+                  setShowConsentError(false)
+                  handleSubmit(e as unknown as React.FormEvent)
+                }}
                 className="w-full bg-foreground text-primary-foreground py-4 text-sm tracking-widest uppercase font-medium hover:bg-foreground/90 transition-colors duration-300 mt-2 disabled:opacity-60"
               >
                 {loading ? "Отправляем..." : "Отправить заявку"}
